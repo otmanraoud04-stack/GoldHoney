@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>جولد هاني — نقي. طبيعي. عسل فاخر.</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #000000;
+      --panel: rgba(255,255,255,0.04);
+      --gold: #FFD700;
+      --gold-deep: #D4AF37;
+      --honey: #F6C453;
+      --white: #ffffff;
+      --glass: rgba(255,255,255,0.06);
+      --radius: 12px;
+      --trans: 0.4s;
+      --maxWidth: 1200px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.6);
+      --accent-glow: 0 6px 22px rgba(212,175,55,0.18);
+      --glass-border: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; scroll-behavior: smooth; }
+    body {
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(246,196,83,0.04), transparent),
+                  linear-gradient(180deg, var(--bg), #060606 120%);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: var(--maxWidth); margin: 0 auto; padding: 0 20px; }
+
+    /* Honey drip top */
+    .honey-drip {
+      position: fixed; top: 0; left: 0; right: 0; height: 120px; pointer-events: none; z-index: 30;
+      background: linear-gradient(180deg, rgba(255,215,0,0.07), transparent);
+    }
+    .honey-drip::after {
+      content: "";
+      position: absolute; left: 0; right: 0; bottom: -10px; height: 80px;
+      background: url('data:image/svg+xml;utf8,\
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200">\
+      <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1">\
+      <stop offset="0" stop-color="%23FFD700"/><stop offset="1" stop-color="%23F6C453"/></linearGradient></defs>\
+      <path fill="url(%23g)" d="M0 120 C120 40 200 160 300 120 C420 70 500 180 620 120 C740 60 820 160 920 110 C1020 60 1100 160 1200 110 L1200 200 L0 200 Z"></path>\
+      </svg>') center/cover no-repeat;
+      opacity: .95; filter: blur(.6px); animation: drip 6s linear infinite;
+    }
+    @keyframes drip {
+      0%, 100% { transform: translateY(-8px); }
+      50% { transform: translateY(-2px); }
+    }
+
+    /* Navbar */
+    nav.navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+      background: linear-gradient(180deg, rgba(0,0,0,0.65), rgba(0,0,0,0.35));
+      padding: 16px 0; transition: all .35s ease;
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    nav.navbar.shrink { padding: 10px 0; box-shadow: var(--shadow); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.25rem; }
+    .brand .logo-mark {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: linear-gradient(135deg,var(--gold),var(--honey));
+      display: flex; align-items: center; justify-content: center;
+      color: #000; font-weight: 700; font-family: "Playfair Display";
+      box-shadow: var(--accent-glow);
+    }
+    .brand .text { font-family: "Playfair Display", serif; color: var(--gold-deep); font-size: 1.2rem; }
+    .nav-links { display: flex; gap: 18px; align-items: center; }
+    .nav-links a { color: rgba(255,255,255,0.9); font-weight: 600; padding: 8px 10px; border-radius: 10px; text-decoration: none; transition: all var(--trans); }
+    .nav-links a:hover { color: var(--gold); transform: translateY(-2px); }
+    .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .icon-btn {
+      background: var(--glass); border: 1px solid var(--glass-border); padding: 10px 12px;
+      border-radius: 10px; color: var(--gold-deep); cursor: pointer;
+      box-shadow: var(--accent-glow); transition: transform .25s ease;
+    }
+    .icon-btn:hover { transform: translateY(-2px); }
+    .cart-badge { background: var(--gold); color: #000; padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: .85rem; margin-right: 6px; }
+
+    /* Hero */
+    header.hero {
+      min-height: 90vh; display: flex; align-items: center; position: relative; overflow: hidden;
+      padding-top: 100px; padding-bottom: 60px;
+      background-image: url('https://images.unsplash.com/photo-1570829465852-5f1d8d7d34b0?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover; background-position: center;
+    }
+    header.hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.5));
+      z-index: 1;
+    }
+    .hero-inner { position: relative; z-index: 2; display: flex; gap: 40px; align-items: center; justify-content: space-between; flex-wrap: wrap; width: 100%; }
+    .hero-left { max-width: 620px; }
+    .kicker { display: inline-block; padding: 8px 14px; border-radius: 999px; background: linear-gradient(90deg,var(--gold),var(--honey)); color: #000; font-weight: 700; margin-bottom: 18px; font-size: .9rem; }
+    h1.hero-title { font-family: "Playfair Display", serif; font-size: 3.2rem; line-height: 1.08; color: var(--white); margin-bottom: 18px; text-shadow: 0 6px 30px rgba(0,0,0,0.6); }
+    p.lead { font-size: 1.05rem; color: rgba(255,255,255,0.9); margin-bottom: 26px; max-width: 520px; }
+    .hero-ctas { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 999px; font-weight: 700;
+      background: linear-gradient(45deg,var(--gold),var(--honey)); color: #000;
+      border: none; cursor: pointer; text-decoration: none;
+      box-shadow: var(--accent-glow); transition: all .25s ease;
+    }
+    .btn.secondary { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: var(--white); }
+    .btn:hover { transform: translateY(-3px); }
+
+    /* Honeycomb */
+    .honeycomb { position: relative; overflow: hidden; }
+    .honeycomb::after {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(120deg, rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(60deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 26px 46px; opacity: .05; pointer-events: none;
+    }
+
+    /* Products */
+    section.products { padding: 80px 0; }
+    .products-head { text-align: center; margin-bottom: 40px; }
+    .products-head h2 { font-family: "Playfair Display", serif; font-size: 2.5rem; color: var(--gold-deep); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 22px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--glass-border); border-radius: var(--radius);
+      overflow: visible; box-shadow: var(--shadow);
+      transition: transform var(--trans), box-shadow var(--trans), border-color var(--trans);
+    }
+    .card:hover { transform: translateY(-8px); border-color: rgba(212,175,55,0.25); }
+    .card img { width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; display: block; }
+    .card .meta { padding: 16px; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 6px; color: var(--white); }
+    .card p { font-size: .92rem; color: rgba(255,255,255,0.8); margin-bottom: 10px; }
+    .price { font-weight: 800; color: var(--gold-deep); margin-bottom: 12px; }
+    .controls { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .btn-ghost {
+      background: transparent; border: 1px solid rgba(255,255,255,0.16);
+      color: var(--white); padding: 10px 12px; border-radius: 10px; cursor: pointer;
+    }
+
+    /* Fix select/option visibility in dark & light mode */
+    .select-weight,
+    .select-weight option,
+    .input-qty,
+    .field select option {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background-color: #141414;
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.18);
+      font-size: 0.9rem;
+    }
+    .input-qty { width: 70px; text-align: center; }
+
+    /* Highlights */
+    .highlights { padding: 70px 0; }
+    .highlight-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 18px; }
+    .hi-card { background: var(--panel); padding: 22px; border-radius: 12px; text-align: center; border: 1px solid rgba(255,255,255,0.06); }
+    .hi-icon { font-size: 34px; margin-bottom: 10px; }
+
+    /* About / Our Story */
+    .about { padding: 70px 0; }
+    .about-box { max-width: 780px; }
+    .about h2 { font-family: "Playfair Display", serif; font-size: 2rem; color: var(--gold-deep); margin-bottom: 14px; }
+    .about p { color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 16px; }
+    .about ul { padding-right: 20px; color: rgba(255,255,255,0.85); line-height: 1.9; }
+
+    /* Testimonials */
+    .testimonials { padding: 70px 0; }
+    .testimonials h2 { text-align: center; font-family: "Playfair Display", serif; color: var(--gold-deep); margin-bottom: 24px; font-size: 2rem; }
+    .test-wrap { display: flex; align-items: center; gap: 14px; justify-content: center; }
+    .test-slider { display: flex; gap: 18px; overflow-x: auto; scroll-behavior: smooth; max-width: 900px; padding: 6px 2px; scrollbar-width: none; }
+    .test-slider::-webkit-scrollbar { display: none; }
+    .t-card {
+      min-width: 280px; background: var(--panel); border-radius: 12px; padding: 18px;
+      border: 1px solid rgba(255,255,255,0.06); flex-shrink: 0;
+    }
+    .t-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .t-avatar {
+      width: 44px; height: 44px; border-radius: 999px;
+      background: linear-gradient(135deg,var(--gold),var(--honey));
+      color: #000; font-weight: 700; display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .stars { color: var(--gold-deep); font-size: .9rem; }
+    .slider-btn {
+      width: 40px; height: 40px; border-radius: 10px; background: var(--glass);
+      border: 1px solid var(--glass-border); color: var(--gold-deep); cursor: pointer; font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* Contact & Order */
+    .contact { padding: 80px 0; }
+    .contact h2 { text-align: center; font-family: "Playfair Display", serif; color: var(--gold-deep); margin-bottom: 24px; font-size: 2rem; }
+    .contact-box {
+      max-width: 720px; margin: 0 auto;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      padding: 26px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; margin-bottom: 12px; }
+    .field label { font-size: .85rem; color: rgba(255,255,255,0.85); margin-bottom: 6px; }
+    .field input, .field select, .field textarea {
+      padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
+      background: #111; color: var(--white); font-size: 1rem; font-family: inherit;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--gold-deep); box-shadow: 0 0 0 2px rgba(212,175,55,0.2);
+    }
+    .success-msg {
+      display: none; padding: 12px; border-radius: 10px;
+      background: linear-gradient(90deg,var(--gold),var(--honey));
+      color: #000; font-weight: 700; text-align: center; margin-top: 14px;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      padding: 36px 0; text-align: center;
+      background: linear-gradient(180deg,#070707,#090909);
+      border-top: 1px solid rgba(255,255,255,0.05); margin-top: 30px;
+    }
+    .socials { margin: 14px 0; }
+    .socials a { color: var(--gold-deep); margin: 0 8px; font-weight: 700; text-decoration: none; }
+    .socials a:hover { color: var(--gold); }
+    .footer-meta { font-size: .85rem; color: rgba(255,255,255,0.7); line-height: 1.8; }
+    .footer-meta a { color: var(--gold-deep); text-decoration: none; }
+
+    /* Modals */
+    .modal {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.75); z-index: 80; opacity: 0; pointer-events: none; transition: opacity .25s ease;
+      padding: 16px;
+    }
+    .modal.open { opacity: 1; pointer-events: auto; }
+    .modal-card {
+      position: relative; width: 100%; max-width: 720px;
+      background: #111; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12);
+      padding: 24px; color: var(--white); max-height: 88vh; overflow-y: auto;
+    }
+    .close-x { position: absolute; top: 14px; left: 14px; background: transparent; border: 0; color: var(--white); font-size: 22px; cursor: pointer; }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .qty-btns { display: flex; align-items: center; gap: 6px; }
+    .qty-btns button { width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: #1e1e1e; color: #fff; cursor: pointer; }
+
+    /* Floating buttons */
+    .whatsapp-float { position: fixed; left: 20px; bottom: 20px; background: #25D366; width: 56px; height: 56px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #fff; z-index: 60; text-decoration: none; font-size: 24px; }
+    .back-top { position: fixed; left: 20px; bottom: 88px; background: var(--gold); width: 48px; height: 48px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #000; z-index: 60; cursor: pointer; opacity: 0; transform: translateY(10px); transition: all .3s ease; border: 0; font-weight: 700; }
+    .back-top.show { opacity: 1; transform: translateY(0); }
+
+    /* Light mode */
+    body.light-mode {
+      --bg: #ffffff;
+      --panel: rgba(10,10,10,0.04);
+      --glass-border: rgba(0,0,0,0.1);
+      color: #000000;
+      background: #ffffff;
+    }
+    body.light-mode .card h3,
+    body.light-mode .nav-links a,
+    body.light-mode .btn-ghost,
+    body.light-mode .about p,
+    body.light-mode .about ul,
+    body.light-mode .field label { color: #000000; }
+    body.light-mode .select-weight,
+    body.light-mode .select-weight option,
+    body.light-mode .input-qty,
+    body.light-mode .field input,
+    body.light-mode .field select,
+    body.light-mode .field textarea,
+    body.light-mode .field select option {
+      background-color: #ffffff;
+      color: #000000;
+      border-color: rgba(0,0,0,0.2);
+    }
+    body.light-mode footer.site-footer { background: #f4f4f4; color: #000; }
+    body.light-mode .footer-meta { color: #333; }
+    body.light-mode .modal-card { background: #ffffff; color: #000000; }
+    body.light-mode .close-x { color: #000000; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      h1.hero-title { font-size: 2.1rem; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="honey-drip" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="الملاحة الرئيسية">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo-mark">غ</div>
+        <div class="text">جولد هاني</div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#hero">الرئيسية</a>
+        <a href="#products">المنتجات</a>
+        <a href="#highlights">الفوائد</a>
+        <a href="#about">قصتنا</a>
+        <a href="#testimonials">الآراء</a>
+        <a href="#contact">الطلب</a>
+      </div>
+
+      <div class="actions">
+        <button class="icon-btn" id="toggleTheme" title="تبديل الوضع">🌓</button>
+        <button class="icon-btn" id="openCart" title="السلة">🛒<span class="cart-badge" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="hero" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-left">
+        <span class="kicker">العسل المغربي المفضل</span>
+        <h1 class="hero-title">نقي. طبيعي. <span style="color:var(--gold-deep)">عسل فاخر.</span></h1>
+        <p class="lead">أنواع من العسل المغربي المحصود يدوياً بجودة عالية في جرار أنيقة.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#products">تسوق الآن</a>
+          <button class="btn secondary" onclick="scrollToSection('about')">قصتنا</button>
+        </div>
+      </div>
+      <div style="width:300px;height:380px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,0.12);">
+        <img src="unnamed.jpg" alt="جرة جولد هاني" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+    </div>
+  </header>
+
+  <!-- Products -->
+  <section id="products" class="products honeycomb">
+    <div class="container">
+      <div class="products-head">
+        <h2>مجموعتنا من العسل</h2>
+        <p style="opacity:.75;margin-top:8px;">اختر الوزن والكمية ثم أضف إلى السلة.</p>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section id="highlights" class="highlights">
+    <div class="container">
+      <h2 style="text-align:center;font-family:'Playfair Display',serif;color:var(--gold-deep);margin-bottom:24px;">لماذا جولد هاني؟</h2>
+      <div class="highlight-grid">
+        <div class="hi-card"><div class="hi-icon">🍯</div><h3>100% طبيعي</h3><p>عسل خام غير مبستر.</p></div>
+        <div class="hi-card"><div class="hi-icon">👩‍🌾</div><h3>تربية تقليدية</h3><p>دعم النحالين المحليين.</p></div>
+        <div class="hi-card"><div class="hi-icon">🔬</div><h3>مفحوص مخبرياً</h3><p>جودة وموثوقية مضمونة.</p></div>
+        <div class="hi-card"><div class="hi-icon">🏅</div><h3>تغليف فاخر</h3><p>مناسب للهدايا والمائدة.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Our Story -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="about-box">
+        <h2>Our Story</h2>
+        <p>
+          GoldHoney was born from a passion for pure natural flavors and traditional beekeeping.
+          Our bees forage the finest flora of Morocco, producing honey with distinct aromas and
+          health benefits. We work closely with small-scale beekeepers to ensure ethical harvesting
+          and superior quality.
+        </p>
+        <ul>
+          <li>Local and traceable origins</li>
+          <li>Ethical apiary management</li>
+          <li>Careful cold-packaging</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="testimonials">
+    <div class="container">
+      <h2>What Customers Say</h2>
+      <div class="test-wrap">
+        <button class="slider-btn" id="prevTest" aria-label="السابق">▶</button>
+        <div class="test-slider" id="testSlider">
+          <div class="t-card">
+            <div class="t-head">
+              <div class="t-avatar">O</div>
+              <div>
+                <strong>Omar</strong> <span style="opacity:.65;font-size:.85rem;">- UAE</span>
+                <div class="stars">★★★★★</div>
+              </div>
+            </div>
+            <p style="font-size:.92rem;opacity:.85;">Perfect packaging. Fast delivery. Highly recommended.</p>
+          </div>
+          <div class="t-card">
+            <div class="t-head">
+              <div class="t-avatar">A</div>
+              <div>
+                <strong>Aisha</strong> <span style="opacity:.65;font-size:.85rem;">- UK</span>
+                <div class="stars">★★★★★</div>
+              </div>
+            </div>
+            <p style="font-size:.92rem;opacity:.85;">Pure & natural, ideal for gifts. My family loves it.</p>
+          </div>
+          <div class="t-card">
+            <div class="t-head">
+              <div class="t-avatar">Y</div>
+              <div>
+                <strong>Youssef</strong> <span style="opacity:.65;font-size:.85rem;">- Morocco</span>
+                <div class="stars">★★★★★</div>
+              </div>
+            </div>
+            <p style="font-size:.92rem;opacity:.85;">Authentic taste and top quality Sidr honey.</p>
+          </div>
+        </div>
+        <button class="slider-btn" id="nextTest" aria-label="التالي">◀</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Order -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2>Contact & Order</h2>
+      <div class="contact-box">
+        <form id="orderForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName">Full Name</label>
+              <input id="fullName" type="text" placeholder="Your full name" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone (WhatsApp)</label>
+              <input id="phone" type="tel" placeholder="+212 6..." required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="you@mail.com">
+            </div>
+            <div class="field">
+              <label for="city">City</label>
+              <input id="city" type="text" placeholder="Casablanca" required>
+            </div>
+            <div class="field">
+              <label for="honeyType">Type of Honey</label>
+              <select id="honeyType">
+                <option value="Sidr Honey">Sidr Honey</option>
+                <option value="Eucalyptus Honey">Eucalyptus Honey</option>
+                <option value="Orange Blossom Honey">Orange Blossom Honey</option>
+                <option value="Clover Honey">Clover Honey</option>
+                <option value="Wild Forest Honey">Wild Forest Honey</option>
+                <option value="Carob Honey">Carob Honey</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="orderQty">Quantity</label>
+              <input id="orderQty" type="number" min="1" value="1" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="notes">Message / Delivery notes</label>
+            <textarea id="notes" rows="4" placeholder="Tell us any preferences..."></textarea>
+          </div>
+          <button type="submit" class="btn">Send Order Request</button>
+          <div class="success-msg" id="orderSuccess">شكراً لك! تم تجهيز طلبك لواتساب.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div><strong style="color:var(--gold-deep);">GoldHoney</strong> — The Taste of Royal Nature.</div>
+      <div class="socials">
+        <a href="#">IG</a>
+        <a href="#">FB</a>
+        <a href="#">TW</a>
+        <a id="footerWhatsApp" href="https://wa.me/212763980241" target="_blank" rel="noopener">WA</a>
+      </div>
+      <div class="footer-meta">
+        <div>Address: Tadla, Morocco — Email: <a href="mailto:info@goldhoney.example">info@goldhoney.example</a></div>
+        <div>© 2026 GoldHoney — All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div class="modal" id="cartModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close-x" id="closeCart" aria-label="إغلاق">✕</button>
+      <h3 style="color:var(--gold-deep);margin-bottom:14px;">سلة المشتريات</h3>
+      <div id="cartItems"></div>
+      <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <strong>المجموع: <span id="cartTotal">0</span> DH</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="checkoutWhatsApp">إرسال الطلب عبر واتساب</button>
+          <button class="btn secondary" id="clearCart">إفراغ السلة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal" id="quickModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close-x" id="closeQuick" aria-label="إغلاق">✕</button>
+      <div id="quickContent"></div>
+    </div>
+  </div>
+
+  <button class="back-top" id="backTop" title="للأعلى">▲</button>
+  <a class="whatsapp-float" id="floatWhatsApp" href="https://wa.me/212763980241" target="_blank" rel="noopener" title="واتساب">💬</a>
+
+  <script>
+    const WHATSAPP_PHONE = '212763980241';
+
+    const PRODUCTS = [
+      { id: 'sidr',   name: 'عسل السدر',         desc: 'عسل سدر فاخر من المغرب.',          price: 400, img: 'WhatsApp Image 2025-11-18 à 23.34.37_fa413161.jpg' },
+      { id: 'euca',   name: 'عسل الأوكالبتوس',   desc: 'عسل الأوكالبتوس الغني والعطري.',    price: 350, img: 'WhatsApp Image 2025-11-18 à 23.34.37_4c8129ba.jpg' },
+      { id: 'orange', name: 'عسل زهرة البرتقال', desc: 'عسل زهرة البرتقال الفاتح والزهري.', price: 230, img: 'WhatsApp Image 2025-11-18 à 23.34.37_1b300662.jpg' },
+      { id: 'clover', name: 'عسل البرسيم',       desc: 'عسل البرسيم الخفيف والناعم.',       price: 300, img: 'WhatsApp Image 2025-11-18 à 23.21.55_d60338ae.jpg' },
+      { id: 'forest', name: 'عسل الغابة البرية', desc: 'نكهات جريئة من نباتات الغابة.',     price: 600, img: 'WhatsApp Image 2025-11-18 à 23.34.36_faa75406.jpg' },
+      { id: 'carob',  name: 'عسل الخروب',        desc: 'حلاوة فريدة ممزوجة بالخروب.',       price: 300, img: 'WhatsApp Image 2025-11-18 à 23.34.37_d5ccd5d0.jpg' }
+    ];
+
+    const WEIGHT_MULT = { '250g': 0.5, '500g': 1, '1kg': 1.9 };
+    let cart = [];
+
+    function buildWhatsAppUrl(message) {
+      return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+    }
+
+    function syncWhatsAppLinks() {
+      const url = buildWhatsAppUrl('السلام عليكم، بغيت نطلب عسل من جولد هاني.');
+      const floatWa = document.getElementById('floatWhatsApp');
+      const footerWa = document.getElementById('footerWhatsApp');
+      if (floatWa) floatWa.href = url;
+      if (footerWa) footerWa.href = url;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = PRODUCTS.map(p => `
+        <article class="card" data-id="${p.id}">
+          <img src="${p.img}" alt="${p.name}">
+          <div class="meta">
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+            <div class="price">${p.price} DH <span style="font-size:.8rem;opacity:.7;">(500g)</span></div>
+            <div class="controls">
+              <select class="select-weight" aria-label="الوزن">
+                <option value="250g">250 جرام</option>
+                <option value="500g" selected>500 جرام</option>
+                <option value="1kg">1 كجم</option>
+              </select>
+              <input type="number" class="input-qty" min="1" value="1" aria-label="الكمية">
+            </div>
+            <div class="actions">
+              <button class="btn-ghost" onclick="openQuickView('${p.id}')">نظرة سريعة</button>
+              <button class="btn" onclick="addToCartFromCard(event, '${p.id}')">أضف إلى السلة</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCartFromCard(event, id) {
+      const card = event.target.closest('.card');
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!card || !product) return;
+
+      const weight = card.querySelector('.select-weight').value;
+      const qty = Math.max(1, parseInt(card.querySelector('.input-qty').value, 10) || 1);
+      const unitPrice = Math.round(product.price * (WEIGHT_MULT[weight] ?? 1));
+
+      const existing = cart.find(item => item.id === id && item.weight === weight);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ id, name: product.name, weight, unitPrice, qty });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.qty * item.unitPrice, 0);
+
+      document.getElementById('cartCount').textContent = totalCount;
+      document.getElementById('cartTotal').textContent = totalPrice;
+
+      const container = document.getElementById('cartItems');
+      if (!cart.length) {
+        container.innerHTML = '<p style="opacity:.7;">السلة فارغة حالياً.</p>';
+        return;
+      }
+      container.innerHTML = cart.map((item, i) => `
+        <div class="cart-row">
+          <div>
+            <strong>${item.name}</strong>
+            <div style="font-size:.85rem;opacity:.8;">الوزن: ${item.weight} — ${item.unitPrice} DH</div>
+          </div>
+          <div class="qty-btns">
+            <button onclick="changeQty(${i}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button onclick="changeQty(${i}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openQuickView(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('quickContent').innerHTML = `
+        <img src="${p.img}" alt="${p.name}" style="width:100%;max-height:280px;object-fit:cover;border-radius:10px;margin-bottom:14px;">
+        <h3 style="color:var(--gold-deep);margin-bottom:8px;">${p.name}</h3>
+        <p style="margin-bottom:10px;">${p.desc}</p>
+        <strong>السعر الأساسي (500g): ${p.price} DH</strong>
+      `;
+      document.getElementById('quickModal').classList.add('open');
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('checkoutWhatsApp').addEventListener('click', () => {
+      if (!cart.length) {
+        alert('السلة فارغة، زيد شي منتوج أولاً.');
+        return;
+      }
+      const lines = cart.map((item, idx) =>
+        `${idx + 1}. ${item.name} (${item.weight}) × ${item.qty} = ${item.qty * item.unitPrice} DH`
+      );
+      const total = cart.reduce((sum, item) => sum + item.qty * item.unitPrice, 0);
+      const msg = [
+        'السلام عليكم، طلب جديد من جولد هاني:',
+        ...lines,
+        `المجموع: ${total} DH`
+      ].join('\n');
+      window.open(buildWhatsAppUrl(msg), '_blank', 'noopener');
+    });
+
+    const testSlider = document.getElementById('testSlider');
+    document.getElementById('prevTest').addEventListener('click', () => testSlider.scrollBy({ left: 300, behavior: 'smooth' }));
+    document.getElementById('nextTest').addEventListener('click', () => testSlider.scrollBy({ left: -300, behavior: 'smooth' }));
+
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const city = document.getElementById('city').value.trim();
+      const honeyType = document.getElementById('honeyType').value;
+      const qty = document.getElementById('orderQty').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      const msg = [
+        'طلب جديد عبر الموقع (جولد هاني):',
+        `الاسم: ${fullName}`,
+        `الهاتف: ${phone}`,
+        email ? `الإيميل: ${email}` : null,
+        `المدينة: ${city}`,
+        `النوع: ${honeyType}`,
+        `الكمية: ${qty}`,
+        notes ? `ملاحظات: ${notes}` : null
+      ].filter(Boolean).join('\n');
+
+      document.getElementById('orderSuccess').style.display = 'block';
+      window.open(buildWhatsAppUrl(msg), '_blank', 'noopener');
+      e.target.reset();
+    });
+
+    document.getElementById('openCart').addEventListener('click', () => {
+      updateCartUI();
+      document.getElementById('cartModal').classList.add('open');
+    });
+    document.getElementById('closeCart').addEventListener('click', () => document.getElementById('cartModal').classList.remove('open'));
+    document.getElementById('closeQuick').addEventListener('click', () => document.getElementById('quickModal').classList.remove('open'));
+    document.getElementById('clearCart').addEventListener('click', () => { cart = []; updateCartUI(); });
+    document.getElementById('toggleTheme').addEventListener('click', () => document.body.classList.toggle('light-mode'));
+
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('shrink', window.scrollY > 40);
+      backTop.classList.toggle('show', window.scrollY > 300);
+    });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    syncWhatsAppLinks();
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
